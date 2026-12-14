@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Whispers of Ordinary Days 💌</title>
+<style>
+  *{margin:0; padding:0; box-sizing:border-box;}
+  body{font-family:'Segoe UI',Arial; background:#FFF3E8; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;}
+  .card{background:#FFFBF5; max-width:580px; width:100%; border-radius:28px; padding:32px 26px; text-align:center; box-shadow:0 20px 60px rgba(180,120,60,0.25); border:1px solid #FFE8D0;}
+  h1{font-size:26px; color:#2B1A2E; line-height:1.2;} h1 span{color:#E86A4A;}
+  .sub{color:#7A5A5A; font-size:14px; line-height:1.7; margin:12px 0 20px;}
+  .mood-btn{display:inline-block; width:22%; padding:14px 4px; margin:4px; border-radius:18px; border:1px solid #FFE0C2; background:white; cursor:pointer; font-size:14px;}
+  .mood-btn:hover{background:#E86A4A; color:white;}
+  .mood-btn span{font-size:28px; display:block; margin-bottom:4px;}
+  .result{display:none; background:#FFF1E0; border:1px solid #FFD9B5; border-radius:20px; padding:22px; margin-top:20px; text-align:center;}
+  .result .emoji{font-size:48px;}
+  .result h2{font-size:19px; color:#2B1A2E; margin:10px 0;}
+  .result p{font-size:14.5px; color:#5A3A3A; line-height:1.7;}
+  .task{background:white; border-radius:14px; padding:13px; margin-top:14px; font-size:13.5px; font-weight:600; color:#4A2340;}
+  .again{background:#1A1E2E; color:white; border:none; padding:13px 20px; border-radius:14px; font-weight:700; cursor:pointer; margin-top:16px; width:100%;}
+</style>
+</head>
+<body>
+<div class="card">
+  <div style="font-size:44px;">💌</div>
+  <h1>Whispers of<br><span>Ordinary Days</span></h1>
+  <p class="sub">Hey, welcome.<br>Not every day is special. But every ordinary day has a small whisper.<br>How is your heart feeling today? Choose honestly.</p>
+
+  <div id="moods">
+    <button class="mood-btn" onclick="show('calm')"><span>😌</span>Calm</button>
+    <button class="mood-btn" onclick="show('sad')"><span>🥺</span>Sad</button>
+    <button class="mood-btn" onclick="show('happy')"><span>😄</span>Happy</button>
+    <button class="mood-btn" onclick="show('thinking')"><span>💭</span>Thinking</button>
+  </div>
+
+  <div class="result" id="result">
+    <div class="emoji" id="emoji">🌅</div>
+    <h2 id="title">Title</h2>
+    <p id="desc">Desc</p>
+    <div class="task" id="task">Task</div>
+    <button class="again" onclick="reset()">💌 Feel Again</button>
+  </div>
+
+  <p style="font-size:11.5px; color:#A98A8A; margin-top:18px;">Create. Explore. Repeat. • Made with 💛 by Gauri<br>Pinterest: Whispers of Ordinary Days</p>
+</div>
+
+<script>
+const data = {
+  calm: { emoji: "🌅", title: "Life Is Like A Sunrise And Sunset", desc: "Calm doesn't mean empty. It means your heart is resting.<br><br>Just like sunrise comes quietly, and sunset leaves quietly — your peace is also beautiful, even if no one notices.", task: "✨ Today’s whisper: Go look at the sky for 1 minute. No phone. Just breathe." },
+  sad: { emoji: "🌧️", title: "Even Rain Has A Reason", desc: "It's okay to feel sad. Sad days are also part of ordinary days.<br><br>Rain doesn't stay forever. And you don't have to pretend to be happy today. Just be honest with yourself.", task: "✨ Today’s whisper: Write one line about how you feel. No one has to see it. Just you." },
+  happy: { emoji: "☀️", title: "Keep This Sunshine", desc: "You are happy today. Don't let anyone dim it.<br><br>Ordinary days become special when we notice the small happy moments — a song, a smile, a warm chai.", task: "✨ Today’s whisper: Tell one person one good thing today. Share your sunshine." },
+  thinking: { emoji: "🌙", title: "Your Thoughts Are Whispers Too", desc: "You are thinking a lot today. About life, about future, about yourself.<br><br>That's okay. Thinking means you care. You don't need all answers today. Some whispers take time.", task: "✨ Today’s whisper: Take a slow walk. Let your thoughts walk with you, don't chase them." }
+};
+function show(m){
+  const d = data[m];
+  document.getElementById('result').style.display = "block";
+  document.getElementById('emoji').innerText = d.emoji;
+  document.getElementById('title').innerText = d.title;
+  document.getElementById('desc').innerHTML = d.desc;
+  document.getElementById('task').innerText = d.task;
+  document.getElementById('moods').style.display = "none";
+  window.scrollTo(0,0);
+}
+function reset(){
+  document.getElementById('result').style.display = "none";
+  document.getElementById('moods').style.display = "block";
+}
+</script>
+</body>
+</html>
